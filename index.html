@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Empty Fort Strategy - Peking Opera</title>
+
+    <!-- 1. Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <!-- 2. Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 3. Icon Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- 4. Hammer.js Gesture Library -->
+    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
+
+    <!-- 4. Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'paper': '#F5F5F0',       /* Rice Paper */
+                        'cinnabar': '#C0392B',    /* Chinese Red */
+                        'ink': '#2C3E50',         /* Deep Ink */
+                        'light-ink': '#566573',   /* Diluted Ink */
+                        'gold': '#D4AC0D',        /* Imperial Gold */
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif SC"', 'serif'],
+                        sans: ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'grain': "url('data:image/svg+xml,%3Csvg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cfilter id=\"noiseFilter\"%3E%3CfeTurbulence type=\"fractalNoise\" baseFrequency=\"0.8\" numOctaves=\"3\" stitchTiles=\"stitch\"/%3E%3C/filter%3E%3Crect width=\"100%\" height=\"100%\" filter=\"url(%23noiseFilter)\" opacity=\"0.15\"/%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities */
+        .writing-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Mobile Scroll Optimization */
+        .overflow-y-auto {
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+            overscroll-behavior-y: contain;
+        }
+        .overflow-x-auto {
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+            overscroll-behavior-x: contain;
+        }
+    </style>
+</head>
+
+<!-- Body: Dark background to simulate a desktop presentation mode -->
+<body class="bg-stone-900 min-h-screen flex items-center justify-center p-4">
+
+    <!-- PHONE CONTAINER: Fixed Width, Centered, Rounded -->
+    <main class="w-full max-w-[400px] h-[850px] bg-paper text-ink relative rounded-[40px] shadow-2xl overflow-hidden flex flex-col font-sans ring-8 ring-stone-800">
+        
+        <!-- Texture Overlay -->
+        <div class="absolute inset-0 bg-grain opacity-50 z-0"></div>
+
+        <!-- Scrollable Content Area -->
+        <div class="flex-1 overflow-y-auto hide-scrollbar relative z-10 pb-24">
+            
+            <!-- HEADER -->
+            <header class="pt-14 px-6 mb-8 relative">
+                <!-- Red Seal/Stamp -->
+                <div class="absolute top-12 right-6 border border-cinnabar/40 p-1 rounded opacity-80 rotate-12">
+                    <div class="bg-cinnabar text-white text-[10px] p-1 leading-none font-serif writing-vertical h-12 w-6 flex items-center justify-center">
+                        京剧
+                    </div>
+                </div>
+
+                <p class="text-xs font-medium tracking-[0.4em] text-light-ink uppercase mb-2">Peking Opera</p>
+                <h1 class="text-5xl font-serif font-black text-ink tracking-tight mb-4">空城计</h1>
+                
+                <div class="flex flex-row items-start gap-3 mt-4">
+                    <div class="w-1 h-12 bg-cinnabar rounded-full shrink-0"></div>
+                    <p class="text-light-ink font-serif italic text-sm leading-6">
+                        “诸葛亮：<br>我本是在卧龙岗散淡的人……”
+                    </p>
+                </div>
+            </header>
+
+            <!-- CARD GALLERY (Horizontal Scroll) -->
+            <section class="pl-6 mb-10">
+                <div class="flex justify-between items-end pr-6 mb-4">
+                    <h2 class="text-sm font-bold tracking-widest uppercase border-b-2 border-cinnabar/20 pb-1">选择流派</h2>
+                    <span class="text-[10px] text-light-ink bg-white/50 px-2 py-1 rounded-full border border-black/5">右滑更多→</span>
+                </div>
+
+                <!-- Scroll Snap Container -->
+                <div class="flex overflow-x-auto gap-4 snap-x snap-mandatory pr-6 pb-4 hide-scrollbar">
+                    
+                    <!-- Card 1: Yang -->
+                    <div class="snap-center shrink-0 w-[240px] flex flex-col group">
+                        <div class="aspect-[3/4] bg-stone-200 rounded-t-2xl relative overflow-hidden shadow-sm">
+                            <img src="yang_school_portrait.jpg" alt="杨派" class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-stone-900/30 to-transparent"></div>
+                        </div>
+                        <div class="bg-white p-4 rounded-b-2xl shadow-lg border border-stone-100">
+                            <h3 class="font-serif text-xl font-bold mb-2">杨派 (Yang)</h3>
+                            <div class="flex gap-2 text-[10px] text-light-ink">
+                                <span class="border border-stone-300 px-2 py-0.5 rounded-full">苍凉</span>
+                                <span class="border border-stone-300 px-2 py-0.5 rounded-full">醇厚</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Ma -->
+                    <div class="snap-center shrink-0 w-[240px] flex flex-col group">
+                        <div class="aspect-[3/4] bg-stone-200 rounded-t-2xl relative overflow-hidden shadow-sm">
+                            <img src="ma_school_portrait.jpg" alt="马派" class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-stone-900/30 to-transparent"></div>
+                        </div>
+                        <div class="bg-white p-4 rounded-b-2xl shadow-lg border border-stone-100">
+                            <h3 class="font-serif text-xl font-bold mb-2">马派 (Ma)</h3>
+                            <div class="flex gap-2 text-[10px] text-light-ink">
+                                <span class="border border-stone-300 px-2 py-0.5 rounded-full">潇洒</span>
+                                <span class="border border-stone-300 px-2 py-0.5 rounded-full">灵动</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Xi -->
+                    <div class="snap-center shrink-0 w-[240px] flex flex-col group">
+                        <div class="aspect-[3/4] bg-stone-200 rounded-t-2xl relative overflow-hidden shadow-sm">
+                            <img src="xi_school_portrait.jpg" alt="奚派" class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-stone-900/30 to-transparent"></div>
+                        </div>
+                        <div class="bg-white p-4 rounded-b-2xl shadow-lg border border-stone-100">
+                            <h3 class="font-serif text-xl font-bold mb-2">奚派 (Xi)</h3>
+                            <div class="flex gap-2 text-[10px] text-light-ink">
+                                <span class="border border-stone-300 px-2 py-0.5 rounded-full">洞箫</span>
+                                <span class="border border-stone-300 px-2 py-0.5 rounded-full">儒雅</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HIGHLIGHTS -->
+            <section class="px-6 mb-8">
+                <h2 class="text-sm font-bold tracking-widest uppercase border-b-2 border-cinnabar/20 pb-1 mb-6">剧目亮点</h2>
+                
+                <div class="grid grid-cols-3 gap-2">
+                    <!-- Item 1 -->
+                    <div class="flex flex-col items-center text-center gap-2">
+                        <div class="w-16 h-16 rounded-full border border-cinnabar/40 bg-white flex items-center justify-center shadow-[0_2px_10px_rgba(192,57,43,0.25)]">
+                            <img src="https://img.icons8.com/?size=100&id=ab2g3aazuBOo&format=png&color=000000" alt="城楼抚琴" class="w-12 h-12 object-contain">
+                        </div>
+                        <span class="text-xs font-serif font-bold text-ink/80 mt-1">城楼抚琴</span>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="flex flex-col items-center text-center gap-2">
+                        <div class="w-16 h-16 rounded-full border border-cinnabar/40 bg-white flex items-center justify-center shadow-[0_2px_10px_rgba(192,57,43,0.25)]">
+                            <img src="https://img.icons8.com/?size=100&id=39955&format=png&color=000000" alt="十五万大军" class="w-12 h-12 object-contain">
+                        </div>
+                        <span class="text-xs font-serif font-bold text-ink/80 mt-1">十五万大军</span>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="flex flex-col items-center text-center gap-2">
+                        <div class="w-16 h-16 rounded-full border border-cinnabar/40 bg-white flex items-center justify-center shadow-[0_2px_10px_rgba(192,57,43,0.25)]">
+                            <img src="https://img.icons8.com/?size=100&id=DQDXmzRXaTlk&format=png&color=000000" alt="三笑博弈" class="w-12 h-12 object-contain">
+                        </div>
+                        <span class="text-xs font-serif font-bold text-ink/80 mt-1">三笑博弈</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- STICKY FOOTER ACTION -->
+        <div class="absolute bottom-0 left-0 w-full p-6 z-30 bg-gradient-to-t from-paper via-paper to-transparent">
+            <button onclick="window.location.href='Page2.html'" class="w-full bg-cinnabar text-white h-14 rounded-full shadow-xl flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all duration-300">
+                <span class="font-bold tracking-wide text-lg">开始观演导览</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- IOS Bottom Handle Indicator -->
+        <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-32 h-1 bg-gray-300 rounded-full z-40"></div>
+    </main>
+
+    <!-- Init Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <!-- Touch Gesture Support -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const scrollableContent = document.querySelector('.overflow-y-auto');
+            const horizontalScroll = document.querySelector('.overflow-x-auto');
+
+            // Hammer.js 垂直滚动区域手势
+            if (scrollableContent) {
+                const vHammer = new Hammer(scrollableContent, {
+                    recognizers: [
+                        [Hammer.Swipe, { direction: Hammer.DIRECTION_ALL, threshold: 50, velocity: 0.3 }]
+                    ]
+                });
+
+                vHammer.on('swipeup', function(e) {
+                    scrollableContent.scrollBy({
+                        top: 300,
+                        behavior: 'smooth'
+                    });
+                });
+
+                vHammer.on('swipedown', function(e) {
+                    scrollableContent.scrollBy({
+                        top: -300,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // Hammer.js 水平卡片滚动区域手势
+            if (horizontalScroll) {
+                const hHammer = new Hammer(horizontalScroll, {
+                    recognizers: [
+                        [Hammer.Swipe, { direction: Hammer.DIRECTION_HORIZONTAL, threshold: 50, velocity: 0.3 }]
+                    ]
+                });
+
+                hHammer.on('swipeleft', function(e) {
+                    horizontalScroll.scrollBy({
+                        left: 260,
+                        behavior: 'smooth'
+                    });
+                });
+
+                hHammer.on('swiperight', function(e) {
+                    horizontalScroll.scrollBy({
+                        left: -260,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

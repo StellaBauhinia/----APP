@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Live Sync - Empty Fort Strategy</title>
+
+    <!-- 1. Google Fonts (Same as Page 1) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <!-- 2. Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 3. Icon Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- 4. Configuration (Updated for Dark Mode Palette) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Core Dark Mode
+                        'night': '#101419',       /* Deep Ink Black */
+                        'text-main': '#ECF0F1',   /* High Legibility White */
+                        'text-sub': '#BDC3C7',    /* Soft Gray */
+                        
+                        // Card Accents (Bg / Border)
+                        'plot-bg': '#34495E',
+                        'plot-border': '#5DADE2',
+                        
+                        'rouge-bg': '#641E16',    /* Aesthetic BG */
+                        'rouge-border': '#E74C3C',/* Aesthetic Border */
+                        
+                        'bronze-bg': '#7D6608',   /* Detail BG */
+                        'bronze-border': '#F1C40F',/* Detail Border */
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif SC"', 'serif'],
+                        sans: ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        // Keeping the grain but very subtle for dark mode texture
+                        'grain': "url('data:image/svg+xml,%3Csvg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cfilter id=\"noiseFilter\"%3E%3CfeTurbulence type=\"fractalNoise\" baseFrequency=\"0.8\" numOctaves=\"3\" stitchTiles=\"stitch\"/%3E%3C/filter%3E%3Crect width=\"100%\" height=\"100%\" filter=\"url(%23noiseFilter)\" opacity=\"0.05\"/%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Hide Scrollbar but allow functionality */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Audio Wave Animation */
+        @keyframes sound-wave {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+        .animate-wave {
+            animation: sound-wave 1s ease-in-out infinite;
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+    </style>
+</head>
+
+<!-- Body: Dark presentation mode -->
+<body class="bg-stone-950 min-h-screen flex items-center justify-center p-4">
+
+    <!-- PHONE CONTAINER -->
+    <!-- Note: Background is now 'night' (#101419) -->
+    <main class="w-full max-w-[400px] h-[850px] bg-night text-text-main relative rounded-[40px] shadow-2xl overflow-hidden flex flex-col font-sans ring-8 ring-stone-800">
+        
+        <!-- Texture Overlay (Subtle Grain) -->
+        <div class="absolute inset-0 bg-grain opacity-30 pointer-events-none z-0"></div>
+
+        <!-- 1. TOP STICKY HEADER (Glassmorphism) -->
+        <header class="absolute top-0 left-0 w-full z-20 pt-14 pb-8 px-6 flex justify-between items-center bg-night/80 backdrop-blur-md border-b border-white/5">
+            <div>
+                <p class="text-[10px] text-text-sub uppercase tracking-widest mb-1">正在播放 • Live</p>
+                <h2 class="font-serif font-bold text-lg tracking-wide text-text-main">第三场：大军压境</h2>
+            </div>
+            
+            <!-- Audio Visualizer -->
+            <div class="flex items-end gap-1 h-6">
+                <div class="w-1 bg-rouge-border rounded-full animate-wave"></div>
+                <div class="w-1 bg-rouge-border rounded-full animate-wave delay-100"></div>
+                <div class="w-1 bg-rouge-border rounded-full animate-wave delay-200"></div>
+            </div>
+
+            <!-- Streaming Light Progress Bar -->
+            <div class="absolute bottom-0 left-0 w-full h-[2px] bg-white/10">
+                <!-- Progress: 35% (Simulated) with Glow -->
+                <div class="h-full w-[35%] bg-red-700 shadow-[0_0_6px_rgba(185,28,28,0.8)] relative">
+                    <!-- Head flare for streaming effect -->
+                    <div class="absolute right-0 top-0 h-full w-4 bg-gradient-to-l from-red-400/50 to-transparent"></div>
+                </div>
+
+                <!-- Critical Node Markers (Cutouts) -->
+                <!-- Node 1: Daoban (10%) -->
+                <div class="absolute top-0 left-[10%] w-[2px] h-full bg-[#101419] z-10"></div>
+                <span class="absolute bottom-2 left-[10%] -translate-x-1/2 text-[10px] text-red-400 font-serif tracking-wider">导板</span>
+
+                <!-- Node 2: Manban (40%) -->
+                <div class="absolute top-0 left-[40%] w-[2px] h-full bg-[#101419] z-10"></div>
+                <span class="absolute bottom-2 left-[40%] -translate-x-1/2 text-[10px] text-white/40 font-serif tracking-wider">慢板</span>
+
+                <!-- Node 3: Weisheng (85%) -->
+                <div class="absolute top-0 left-[85%] w-[2px] h-full bg-[#101419] z-10"></div>
+                <span class="absolute bottom-2 left-[85%] -translate-x-1/2 text-[10px] text-white/40 font-serif tracking-wider">尾声</span>
+            </div>
+        </header>
+
+        <!-- 2. MIDDLE: INSIGHT STREAM (Vertical Waterfall) -->
+        <div class="flex-1 relative z-10 overflow-y-auto hide-scrollbar pt-44 pb-32 snap-y snap-mandatory scroll-smooth">
+            
+            <!-- Vertical Waterfall Container -->
+            <div class="w-full flex flex-col gap-8">
+                
+                <!-- CARD 1: PAST (前情提要) - Smaller Width -->
+                <div class="snap-center shrink-0 opacity-75 transform transition-all duration-500 px-10">
+                    <div class="w-full bg-plot-bg border border-plot-border/30 rounded-2xl p-6 relative overflow-hidden scale-95">
+                        <div class="absolute -right-4 -top-4 text-plot-border/10">
+                            <i data-lucide="map" class="w-24 h-24"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <span class="text-xs font-bold text-plot-border uppercase tracking-wider mb-2 block">前情提要 • Plot</span>
+                            <h3 class="font-serif text-xl font-bold mb-3 leading-relaxed">司马懿兵临城下</h3>
+                            <p class="text-sm text-text-sub leading-relaxed">
+                                魏国统帅司马懿率领十五万大军逼近西城。孔明身边已无大将可用...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2: CURRENT (听：西皮慢板) - Full Width & Prominent -->
+                <div id="active-card" class="snap-center shrink-0 opacity-100 transform transition-all duration-500 px-4">
+                    <div class="w-full bg-rouge-bg border border-rouge-border rounded-2xl p-6 relative overflow-hidden shadow-[0_0_30px_rgba(231,76,60,0.2)]">
+                        
+                        <!-- Header Pill -->
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-rouge-border/20 text-rouge-border border border-rouge-border text-[10px] font-bold px-2 py-1 rounded-full animate-pulse">
+                                名段预警 • Highlight
+                            </span>
+                            <i data-lucide="music-2" class="w-5 h-5 text-rouge-border"></i>
+                        </div>
+
+                        <!-- Main Content -->
+                        <h1 class="font-serif text-3xl font-bold mb-2 text-white">听：西皮慢板</h1>
+                        <p class="text-text-sub text-xs mb-6 font-serif leading-relaxed opacity-80">
+                            <span class="text-white">一板三眼 (4/4拍)</span>。
+                            以舒缓节奏驾驭高亢声腔，以此表现<span class="italic">“泰山崩于前而色不变”</span>的气度。
+                        </p>
+
+                        <!-- Visualizer Placeholder -->
+                        <div class="h-16 w-full flex items-center justify-between gap-1 mb-4 opacity-80">
+                            <!-- Just a visual representation of a waveform -->
+                            <div class="w-1 h-4 bg-rouge-border rounded-full"></div>
+                            <div class="w-1 h-8 bg-rouge-border rounded-full"></div>
+                            <div class="w-1 h-12 bg-white rounded-full"></div>
+                            <div class="w-1 h-6 bg-rouge-border rounded-full"></div>
+                            <div class="w-1 h-10 bg-rouge-border rounded-full"></div>
+                            <div class="w-1 h-14 bg-white rounded-full"></div>
+                            <div class="w-1 h-8 bg-rouge-border rounded-full"></div>
+                            <div class="w-1 h-5 bg-rouge-border rounded-full"></div>
+                            <div class="w-1 h-10 bg-rouge-border rounded-full"></div>
+                            <div class="w-1 h-3 bg-rouge-border rounded-full"></div>
+                        </div>
+
+                        <!-- Insight Text -->
+                        <p class="text-sm text-white/90 leading-relaxed font-serif">
+                            <span class="text-rouge-border font-bold">听点：</span>
+                            司马懿听的不是琴，是<span class="font-bold text-white border-b border-white/30">气口</span>。
+                            请留意大段拖腔中的<span class="bg-white/10 px-1 rounded mx-1">绝对平稳</span>——只要气息稍有颤抖，便是心虚，城便破了。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CARD 3: NEXT (下个看点) - Smaller Width -->
+                <div class="snap-center shrink-0 opacity-60 transform transition-all duration-500 px-10">
+                    <div class="w-full bg-bronze-bg border border-bronze-border/40 rounded-2xl p-6 relative overflow-hidden scale-95">
+                        <div class="absolute -right-6 -bottom-6 text-bronze-border/10">
+                            <i data-lucide="eye" class="w-32 h-32"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <span class="text-xs font-bold text-bronze-border uppercase tracking-wider mb-2 block">下个看点 • Detail</span>
+                            <h3 class="font-serif text-xl font-bold mb-3">看：羽扇纶巾</h3>
+                            <p class="text-sm text-text-sub leading-relaxed">
+                                注意诸葛亮手中的羽扇，扇动的节奏实际上暗示了他内心的博弈...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. BOTTOM CONTROL BAR -->
+        <footer class="h-20 bg-black/90 backdrop-blur border-t border-white/10 flex justify-around items-center px-6 relative z-30">
+            <!-- Button 1: Translate -->
+            <button class="flex flex-col items-center gap-1 text-text-sub hover:text-white transition-colors">
+                <i data-lucide="languages" class="w-6 h-6"></i>
+                <span class="text-[10px]">唱词</span>
+            </button>
+
+            <!-- Button 2: Lock/Sync (ACTIVE) -->
+            <!-- The red ring indicates active syncing -->
+            <div class="relative -top-6">
+                <button class="w-16 h-16 bg-night border-4 border-rouge-border rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(231,76,60,0.4)] text-white transform hover:scale-105 transition-transform">
+                    <i data-lucide="ear" class="w-6 h-6"></i>
+                </button>
+                <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] text-rouge-border font-bold tracking-wider">SYNC</span>
+            </div>
+
+            <!-- Button 3: End (跳转到Page3) -->
+            <button onclick="window.location.href='Page3.html'" class="flex flex-col items-center gap-1 text-text-sub hover:text-white transition-colors">
+                <i data-lucide="log-out" class="w-6 h-6"></i>
+                <span class="text-[10px]">结束</span>
+            </button>
+        </footer>
+
+        <!-- IOS Bottom Handle -->
+        <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-32 h-1 bg-stone-700 rounded-full z-40"></div>
+    </main>
+
+    <!-- Init Icons & Auto Scroll -->
+    <script>
+        lucide.createIcons();
+
+        // Auto-scroll to the active card on load
+        window.addEventListener('load', () => {
+            const activeCard = document.getElementById('active-card');
+            if (activeCard) {
+                activeCard.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>

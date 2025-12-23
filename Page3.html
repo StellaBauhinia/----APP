@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Recap - Empty Fort Strategy</title>
+
+    <!-- 1. Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <!-- 2. Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 3. Icon Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- 4. Configuration (Restored Page 1 Light Theme) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'paper': '#F5F5F0',       /* Rice Paper */
+                        'cinnabar': '#C0392B',    /* Chinese Red */
+                        'ink': '#2C3E50',         /* Deep Ink */
+                        'light-ink': '#566573',   /* Diluted Ink */
+                        'gold': '#D4AC0D',        /* Imperial Gold */
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif SC"', 'serif'],
+                        sans: ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'grain': "url('data:image/svg+xml,%3Csvg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cfilter id=\"noiseFilter\"%3E%3CfeTurbulence type=\"fractalNoise\" baseFrequency=\"0.8\" numOctaves=\"3\" stitchTiles=\"stitch\"/%3E%3C/filter%3E%3Crect width=\"100%\" height=\"100%\" filter=\"url(%23noiseFilter)\" opacity=\"0.15\"/%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Seal Style */
+        .seal-text {
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+        }
+        
+        /* Grunge texture for the seal to look stamped */
+        .seal-texture {
+            mask-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.6"/></svg>');
+            -webkit-mask-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.6"/></svg>');
+        }
+    </style>
+</head>
+
+<body class="bg-stone-900 min-h-screen flex items-center justify-center p-4">
+
+    <!-- PHONE CONTAINER -->
+    <main class="w-full max-w-[400px] h-[850px] bg-paper text-ink relative rounded-[40px] shadow-2xl overflow-hidden flex flex-col font-sans ring-8 ring-stone-800">
+        
+        <!-- Texture Overlay -->
+        <div class="absolute inset-0 bg-grain opacity-50 pointer-events-none z-0"></div>
+
+        <!-- Scrollable Content -->
+        <div class="flex-1 overflow-y-auto hide-scrollbar relative z-10 pb-8">
+            
+            <!-- 1. TOP: RITUAL HEADER (Ticket Style) -->
+            <header class="p-6 pt-12">
+                <div class="bg-white border-2 border-dashed border-ink/20 rounded-lg p-5 relative shadow-sm">
+                    <!-- Cutout notches for ticket look -->
+                    <div class="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-paper rounded-full"></div>
+                    <div class="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-paper rounded-full"></div>
+
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-[10px] text-light-ink tracking-widest uppercase mb-1">观演留念 • Souvenir</p>
+                            <p class="text-xs font-serif text-cinnabar mb-2">庚子年冬 · 腊月</p>
+                            <h1 class="text-3xl font-serif font-black text-ink mb-1">空城计</h1>
+                            <p class="text-[10px] text-light-ink mt-2 w-2/3 leading-relaxed">
+                                您已完整观赏杨派名剧，击败了 <span class="text-cinnabar font-bold">80%</span> 的戏曲新人。
+                            </p>
+                        </div>
+                        
+                        <!-- THE SEAL (CSS Only) -->
+                        <div class="w-16 h-16 border-[3px] border-cinnabar/80 rounded-sm flex items-center justify-center rotate-[-6deg] opacity-90 mix-blend-multiply seal-texture">
+                            <div class="grid grid-cols-2 gap-1 p-1 text-cinnabar font-serif font-bold text-sm leading-none text-center">
+                                <span>城</span><span>空</span>
+                                <span>音</span><span>知</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 2. MIDDLE: INSPIRATION SCRAPBOOK (Masonry) -->
+            <section class="px-6 mb-8">
+                <div class="flex items-center gap-2 mb-4">
+                    <i data-lucide="bookmark" class="w-4 h-4 text-cinnabar"></i>
+                    <h2 class="text-sm font-bold tracking-widest uppercase text-ink">灵感收藏夹</h2>
+                </div>
+
+                <div class="columns-2 gap-4 space-y-4">
+                    
+                    <!-- Card 1: Audio -->
+                    <div class="break-inside-avoid bg-white p-4 rounded-lg shadow-sm border border-black/5 hover:translate-y-[-2px] transition-transform">
+                        <div class="w-10 h-10 rounded-full bg-paper flex items-center justify-center mb-3 text-cinnabar overflow-hidden">
+                            <img src="https://img.icons8.com/?size=100&id=ne3ysKc8Qs7a&format=png&color=000000" alt="西皮慢板" class="w-full h-full object-cover transform scale-100">
+                        </div>
+                        <h3 class="font-serif font-bold text-ink mb-1">西皮慢板</h3>
+                        <p class="text-[10px] text-light-ink">收藏了这段苍凉醇厚的唱腔。</p>
+                    </div>
+
+                    <!-- Card 2: Image (Tall) -->
+                    <div class="break-inside-avoid bg-white p-2 rounded-lg shadow-sm border border-black/5 hover:translate-y-[-2px] transition-transform">
+                        <img src="feather_fan.jpg" alt="诸葛亮的羽扇" class="w-full aspect-[2/3] object-cover rounded mb-2">
+                        <p class="font-serif font-bold text-xs text-center text-ink">诸葛亮的羽扇</p>
+                        <p class="text-[10px] text-center text-light-ink mt-1">内心焦灼的象征</p>
+                    </div>
+
+                    <!-- Card 3: Knowledge -->
+                    <div class="break-inside-avoid bg-stone-100 p-4 rounded-lg shadow-sm border border-black/5 hover:translate-y-[-2px] transition-transform">
+                        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center mb-3 overflow-hidden">
+                            <img src="https://img.icons8.com/?size=100&id=QciLMeSRrjFJ&format=png&color=000000" alt="司马懿的眼神" class="w-full h-full object-cover transform scale-125">
+                        </div>
+                        <h3 class="font-serif font-bold text-ink text-sm mb-2">司马懿的眼神</h3>
+                        <p class="text-[10px] text-light-ink leading-relaxed">
+                            疑兵之计的核心不在城楼，而在对手的多疑。
+                        </p>
+                    </div>
+
+                    <!-- Card 4: Detail -->
+                    <div class="break-inside-avoid bg-white p-3 rounded-lg shadow-sm border border-black/5 flex items-center gap-3 hover:translate-y-[-2px] transition-transform">
+                        <div class="w-8 h-8 bg-paper rounded flex items-center justify-center shrink-0">
+                            <span class="text-xs font-serif">老军</span>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-light-ink">扫帚</p>
+                            <p class="text-[10px] font-bold text-ink">闲庭信步</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 3. CORE: AESTHETIC FOOTPRINT (SVG Radar) -->
+            <section class="px-6 mb-10">
+                <div class="flex items-center gap-2 mb-6">
+                    <i data-lucide="activity" class="w-4 h-4 text-cinnabar"></i>
+                    <h2 class="text-sm font-bold tracking-widest uppercase text-ink">我的鉴赏足迹</h2>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-black/5 p-6 flex flex-col items-center">
+                    <!-- SVG Radar Chart -->
+                    <!-- Triangle Shape: Top(100,20), BottomRight(186,170), BottomLeft(14,170) -->
+                    <svg width="200" height="180" viewBox="0 0 200 180" class="overflow-visible">
+                        <!-- Background Grid -->
+                        <polygon points="100,20 186,170 14,170" fill="none" stroke="#E5E7EB" stroke-width="1"></polygon>
+                        <polygon points="100,57 164,170 36,170" fill="none" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="4 4"></polygon>
+                        <polygon points="100,95 143,170 57,170" fill="none" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="4 4"></polygon>
+                        
+                        <!-- Axis Lines -->
+                        <line x1="100" y1="100" x2="100" y2="20" stroke="#E5E7EB" stroke-width="1"></line>
+                        <line x1="100" y1="100" x2="186" y2="170" stroke="#E5E7EB" stroke-width="1"></line>
+                        <line x1="100" y1="100" x2="14" y2="170" stroke="#E5E7EB" stroke-width="1"></line>
+
+                        <!-- Data Shape (Plot:High, Vocal:Med, Knowledge:High) -->
+                        <!-- Plot(Top): High -> near 20. Let's say 30. -->
+                        <!-- Vocal(Right): Med -> Midpoint. Let's say 143,135. -->
+                        <!-- Knowledge(Left): High -> near 14. Let's say 25,160. -->
+                        <polygon points="100,30 150,145 25,160" fill="rgba(192, 57, 43, 0.2)" stroke="#C0392B" stroke-width="2"></polygon>
+
+                        <!-- Points -->
+                        <circle cx="100" cy="30" r="3" fill="#C0392B"></circle>
+                        <circle cx="150" cy="145" r="3" fill="#C0392B"></circle>
+                        <circle cx="25" cy="160" r="3" fill="#C0392B"></circle>
+
+                        <!-- Labels -->
+                        <text x="100" y="10" text-anchor="middle" font-size="10" fill="#566573" font-family="Noto Serif SC">剧情 (Plot)</text>
+                        <text x="190" y="180" text-anchor="middle" font-size="10" fill="#566573" font-family="Noto Serif SC">唱腔 (Vocal)</text>
+                        <text x="10" y="180" text-anchor="middle" font-size="10" fill="#566573" font-family="Noto Serif SC">知识 (Knw)</text>
+                    </svg>
+                    
+                    <p class="text-xs text-light-ink mt-4 text-center">
+                        您的关注点偏向<span class="font-bold text-ink">剧情逻辑</span>与<span class="font-bold text-ink">历史背景</span>，是典型的“考据派”戏迷。
+                    </p>
+                </div>
+            </section>
+            
+            <!-- 4. BOTTOM: NEXT STEPS -->
+            <footer class="px-6 pb-6 text-center">
+                <p class="text-sm font-serif text-ink mb-4">意犹未尽？</p>
+                <div class="flex items-center justify-center gap-2 text-xs text-cinnabar border border-cinnabar/20 bg-cinnabar/5 p-3 rounded-lg mb-6">
+                    <span>推荐观看：</span>
+                    <span class="font-bold border-b border-cinnabar/50">失·空·斩 系列全集</span>
+                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                </div>
+
+                <button class="w-full bg-ink text-white h-12 rounded-lg shadow-lg flex items-center justify-center gap-2 hover:bg-light-ink transition-colors">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span class="font-bold tracking-wide text-sm">生成朋友圈海报</span>
+                </button>
+
+                <a href="index.html" class="block text-center mt-6 text-xs text-light-ink hover:text-cinnabar transition-colors">
+                    返回第一页
+                </a>
+            </footer>
+
+        </div>
+
+        <!-- IOS Bottom Handle -->
+        <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-32 h-1 bg-stone-300 rounded-full z-40"></div>
+    </main>
+
+    <!-- Init Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
